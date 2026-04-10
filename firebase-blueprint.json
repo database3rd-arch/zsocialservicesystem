@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System users with different roles",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "APPROVING_OFFICER", "PERSONNEL"] },
+        "isBlocked": { "type": "boolean" },
+        "isTemporaryPassword": { "type": "boolean" }
+      },
+      "required": ["username", "fullName", "passwordHash", "role"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Social services clients",
+      "type": "object",
+      "properties": {
+        "pcnNo": { "type": "string" },
+        "lastName": { "type": "string" },
+        "firstName": { "type": "string" },
+        "middleName": { "type": "string" },
+        "municipality": { "type": "string" }
+      },
+      "required": ["pcnNo", "lastName", "firstName"]
+    },
+    "AssistanceApplication": {
+      "title": "Assistance Application",
+      "description": "Applications for social assistance",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "DISAPPROVED"] },
+        "agency": { "type": "string", "enum": ["DSWD", "DOH-MAIP"] },
+        "approvedAmount": { "type": "number" }
+      },
+      "required": ["clientId", "status", "agency"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Team chat messages",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "senderId", "senderName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Client records"
+    },
+    "/applications/{applicationId}": {
+      "schema": "AssistanceApplication",
+      "description": "Assistance applications"
+    },
+    "/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Team chat messages"
+    }
+  }
+}
